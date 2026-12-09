@@ -1,8 +1,8 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 interface ApiError {
-  code: string;
-  message: string;
+  code?: string;
+  message?: string;
 }
 
 interface ApiRequestOptions extends RequestInit {
@@ -15,6 +15,12 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const { tenantSlug, headers, ...requestOptions } = options;
 
+  if (!API_URL) {
+    throw new Error(
+      "NEXT_PUBLIC_API_URL não está definida. Configure-a na raiz do projeto."
+    );
+  }
+
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...requestOptions,
     headers: {
@@ -26,11 +32,10 @@ export async function apiRequest<T>(
 
   if (!response.ok) {
     const error: ApiError = await response.json();
-
-    throw {
-      code: error.code,
-      message: error.message,
-    };
+    throw new Error(
+      error.message ??
+        `API request failed with status ${response.status} ${response.statusText}`
+    );
   }
 
   return response.json();

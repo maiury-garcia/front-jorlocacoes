@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "mock": "json-server db.json --port 4010"
+    "mock": "json-server db.json --port 4010 --static mock-data"
   },
   "dependencies": {
     "next": "16.5.1",

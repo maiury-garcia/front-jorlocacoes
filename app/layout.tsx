@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Meu Projeto",
+  title: "Cometa - Jor Locações",
   description: "Aplicação Next.js",
 };
 
